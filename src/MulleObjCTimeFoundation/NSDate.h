@@ -52,6 +52,7 @@
 
 + (instancetype) dateWithTimeIntervalSince1970:(NSTimeInterval) seconds;
 + (instancetype) dateWithTimeIntervalSinceReferenceDate:(NSTimeInterval) seconds;
++ (instancetype) dateWithTimeIntervalSinceNow:(NSTimeInterval) seconds;
 + (instancetype) distantFuture;
 + (instancetype) distantPast;
 
@@ -70,6 +71,7 @@
 - (NSDate *) laterDate:(NSDate *) other;
 - (NSTimeInterval) timeIntervalSince1970;
 - (NSTimeInterval) timeIntervalSinceDate:(NSDate *) other;
+- (BOOL) isEqualToDate:(NSDate *) other;
 
 @end
 

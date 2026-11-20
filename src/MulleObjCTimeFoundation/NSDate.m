@@ -104,6 +104,13 @@
 }
 
 
++ (instancetype) dateWithTimeIntervalSinceNow:(NSTimeInterval) seconds
+{
+   return( [[[self alloc] initWithTimeIntervalSinceReferenceDate:
+                                  [self timeIntervalSinceReferenceDate] + seconds] autorelease]);
+}
+
+
 // make these class clusters
 + (instancetype) distantFuture
 {
