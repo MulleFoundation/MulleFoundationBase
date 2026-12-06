@@ -12,36 +12,6 @@
  */
 
 // To remove the following dependency (headers and library) completely:
-//   `mulle-sde dependency remove MulleObjCValueFoundation`
-// (Use 2391E0B9-912E-4D52-AA5D-292D5C34AEDB instead of MulleObjCValueFoundation, if there are duplicate entries)
-//
-// You can tweak the following #import with these commands:
-//    remove #import      : `mulle-sde dependency mark MulleObjCValueFoundation no-header`
-//    rename              : `mulle-sde dependency|library set MulleObjCValueFoundation include whatever.h`
-//    reorder             : `mulle-sde dependency move MulleObjCValueFoundation <up|down>`
-//    toggle objc         : `mulle-sde dependency mark MulleObjCValueFoundation [no-]import`
-//    toggle public       : `mulle-sde dependency mark MulleObjCValueFoundation [no-]public`
-//    toggle optional     : `mulle-sde dependency mark MulleObjCValueFoundation [no-]require`
-//    remove for platform : `mulle-sde dependency mark MulleObjCValueFoundation no-platform-<uname>`
-//        (use `mulle-sourcetree-to-c --unames` to list known values)
-#import <MulleObjCValueFoundation/MulleObjCValueFoundation.h>   // MulleObjCValueFoundation
-
-// To remove the following dependency (headers and library) completely:
-//   `mulle-sde dependency remove MulleObjCContainerFoundation`
-// (Use 6C2B3806-7123-43EC-A0EF-8033B21079D0 instead of MulleObjCContainerFoundation, if there are duplicate entries)
-//
-// You can tweak the following #import with these commands:
-//    remove #import      : `mulle-sde dependency mark MulleObjCContainerFoundation no-header`
-//    rename              : `mulle-sde dependency|library set MulleObjCContainerFoundation include whatever.h`
-//    reorder             : `mulle-sde dependency move MulleObjCContainerFoundation <up|down>`
-//    toggle objc         : `mulle-sde dependency mark MulleObjCContainerFoundation [no-]import`
-//    toggle public       : `mulle-sde dependency mark MulleObjCContainerFoundation [no-]public`
-//    toggle optional     : `mulle-sde dependency mark MulleObjCContainerFoundation [no-]require`
-//    remove for platform : `mulle-sde dependency mark MulleObjCContainerFoundation no-platform-<uname>`
-//        (use `mulle-sourcetree-to-c --unames` to list known values)
-#import <MulleObjCContainerFoundation/MulleObjCContainerFoundation.h>   // MulleObjCContainerFoundation
-
-// To remove the following dependency (headers and library) completely:
 //   `mulle-sde dependency remove MulleObjCStandardFoundation`
 // (Use 1FF4DC8A-4554-48F2-979A-8CA68B199A30 instead of MulleObjCStandardFoundation, if there are duplicate entries)
 //

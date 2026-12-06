@@ -65,7 +65,7 @@ specifically do not want to link against `MulleFoundation`.**
 
 ### Add as an individual component
 
-Use [mulle-sde](//github.com/mulle-sde) to add MulleFoundationBase to your project:
+Use [mulle-sde](https://mulle-sde.github.io/) to add MulleFoundationBase to your project:
 
 ``` sh
 mulle-sde add github:MulleFoundation/MulleFoundationBase
@@ -74,7 +74,7 @@ mulle-sde add github:MulleFoundation/MulleFoundationBase
 
 ## Install
 
-Use [mulle-sde](//github.com/mulle-sde) to build and install MulleFoundationBase and all dependencies:
+Use [mulle-sde](https://mulle-sde.github.io/) to build and install MulleFoundationBase and all dependencies:
 
 ``` sh
 mulle-sde install --prefix /usr/local \

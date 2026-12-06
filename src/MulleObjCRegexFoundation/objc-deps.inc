@@ -1,6 +1,4 @@
-      { @selector( MulleObjCDeps), @selector( MulleObjCContainerFoundation) },      // 3c20656f;MulleObjCDeps;2132102f;MulleObjCContainerFoundation
       { @selector( MulleObjCDeps), @selector( MulleObjCStandardFoundation) },      // 3c20656f;MulleObjCDeps;ed704a42;MulleObjCStandardFoundation
-      { @selector( MulleObjCDeps), @selector( MulleObjCValueFoundation) },      // 3c20656f;MulleObjCDeps;535d5103;MulleObjCValueFoundation
       { @selector( MulleObjCPattern), MULLE_OBJC_NO_CATEGORYID },      // e8f227af;MulleObjCPattern;;
       { @selector( MulleObjCPatternEnumerator), MULLE_OBJC_NO_CATEGORYID },      // 97afc1ce;MulleObjCPatternEnumerator;;
       { @selector( MulleObjCPatternMatch), MULLE_OBJC_NO_CATEGORYID },      // ca4890b7;MulleObjCPatternMatch;;
