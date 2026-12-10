@@ -881,6 +881,7 @@ is the offset between the epochs. Helpers: `_NSTimeIntervalNow()`,
 
 + (instancetype) dateWithTimeIntervalSince1970:(NSTimeInterval) seconds;
 + (instancetype) dateWithTimeIntervalSinceReferenceDate:(NSTimeInterval) seconds;
++ (instancetype) dateWithTimeIntervalSinceNow:(NSTimeInterval) seconds;
 + (instancetype) distantFuture;
 + (instancetype) distantPast;
 - (instancetype) initWithTimeInterval:(NSTimeInterval) seconds sinceDate:(NSDate *) refDate;
@@ -891,6 +892,7 @@ is the offset between the epochs. Helpers: `_NSTimeIntervalNow()`,
 - (NSDate *) laterDate:(NSDate *) other;
 - (NSTimeInterval) timeIntervalSince1970;
 - (NSTimeInterval) timeIntervalSinceDate:(NSDate *) other;
+- (BOOL) isEqualToDate:(NSDate *) other;
 ```
 
 `SubclassesFuture`: `- (instancetype) initWithTimeIntervalSinceReferenceDate:(NSTimeInterval) seconds`,

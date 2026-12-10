@@ -147,7 +147,7 @@ The umbrella include; it pulls in `import.h`, `NSString+Regex.h`,
 `MulleObjCTokenizer.h`, and sets:
 
 ```c
-#define MULLE_OBJC_REGEX_FOUNDATION_VERSION   ((0UL << 20) | (21 << 8) | 0)
+#define MULLE_OBJC_REGEX_FOUNDATION_VERSION   ((0UL << 20) | (21 << 8) | 1)
 ```
 
 `src/generic/MulleObjCDeps+MulleObjCRegexFoundation.h` declares the

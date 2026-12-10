@@ -110,6 +110,7 @@ typedef mulle_calendartime_t    NSTimeInterval;
 ```c
 + (instancetype) dateWithTimeIntervalSince1970:(NSTimeInterval) seconds;
 + (instancetype) dateWithTimeIntervalSinceReferenceDate:(NSTimeInterval) seconds;
++ (instancetype) dateWithTimeIntervalSinceNow:(NSTimeInterval) seconds;
 + (instancetype) distantFuture;
 + (instancetype) distantPast;
 ```
@@ -118,6 +119,9 @@ typedef mulle_calendartime_t    NSTimeInterval;
   (internally subtracts `NSTimeIntervalSince1970`).
 - `dateWithTimeIntervalSinceReferenceDate:` — date from seconds since the
   1.1.2001 reference epoch.
+- `dateWithTimeIntervalSinceNow:` — date offset by `seconds` from the current
+  time (`[NSDate timeIntervalSinceReferenceDate] + seconds`); negative values
+  produce a date in the past.
 - `distantFuture` / `distantPast` — dates far outside any realistic range,
   useful as infinite timeouts.
 
@@ -139,6 +143,7 @@ typedef mulle_calendartime_t    NSTimeInterval;
 - (instancetype) dateByAddingTimeInterval:(NSTimeInterval) seconds;
 - (NSDate *) earlierDate:(NSDate *) other;
 - (NSDate *) laterDate:(NSDate *) other;
+- (BOOL) isEqualToDate:(NSDate *) other;
 ```
 
 - `compare:` returns `NSOrderedAscending`/`NSOrderedSame`/`NSOrderedDescending`.
@@ -148,6 +153,8 @@ typedef mulle_calendartime_t    NSTimeInterval;
   not modify the receiver.
 - `earlierDate:` / `laterDate:` — returns the earlier/later of the two dates;
   returns `self` if `other` is nil (Apple-compatible).
+- `isEqualToDate:` — `YES` when both dates hold the same interval; returns `NO`
+  for a nil `other`. `-isEqual:` delegates to it.
 
 ##### Interval accessors
 
@@ -195,8 +202,8 @@ typedef mulle_calendartime_t    NSTimeInterval;
   `NSDate`. The tests rely on it.
 - Equality methods (`-isEqual:`, `-isEqualToDate:`) are implemented and
   compare the stored intervals; equality/hash are consistent for use in
-  `NSSet`/`NSCast` collections, though they are not declared in the public
-  header (tests forward-declare `isEqualToDate:`).
+  `NSSet`/`NSCast` collections. `-isEqualToDate:` is now declared in the
+  public header; `-isEqual:` first checks `__isNSDate` on `other`.
 
 ### 3.4. `src/NSDate+NSCoder.h`
 
@@ -507,8 +514,8 @@ Mainly useful for testing and for the `NSRunLoop`.
 
 ### 3.12. `src/MulleObjCTimeFoundation.h`
 
-- Version macro: `MULLE_OBJC_TIME_FOUNDATION_VERSION ((0UL << 20) | (3 << 8) | 0)`
-  (version 0.3.0). It imports `_MulleObjCTimeFoundation-export.h` and
+- Version macro: `MULLE_OBJC_TIME_FOUNDATION_VERSION ((0UL << 20) | (4 << 8) | 0)`
+  (version 0.4.0). It imports `_MulleObjCTimeFoundation-export.h` and
   `_MulleObjCTimeFoundation-provide.h`; `#import <MulleObjCTimeFoundation/MulleObjCTimeFoundation.h>`
   pulls in the whole public API.
 
@@ -555,10 +562,11 @@ Mainly useful for testing and for the `NSRunLoop`.
 - Prefer `NSDate` over raw `NSTimeInterval` for timestamps and deadlines for
   semantic clarity; use raw intervals and the `_NSTimeInterval*` helpers only
   for arithmetic.
-- For "now, plus N seconds", write
-  `[NSDate dateWithTimeIntervalSinceReferenceDate:[NSDate timeIntervalSinceReferenceDate] + N]`.
+- For "now, plus N seconds", use `[NSDate dateWithTimeIntervalSinceNow:N]`
+  (or the equivalent
+  `[NSDate dateWithTimeIntervalSinceReferenceDate:[NSDate timeIntervalSinceReferenceDate] + N]`).
 - Use `-compare:` for ordering (nil-safe, Apple-compatible). Use `-isEqual:`
-  / forward-declared `-isEqualToDate:` for equality of cached values.
+  or `-isEqualToDate:` for equality of cached values.
 - For infinite-ish timeouts, use `distantFuture`/`distantPast` (or `isinf`
   intervals, which `NSCondition` treats as "wait forever").
 - When a `NSConditionLock` or `NSCondition` deadline must be honored reliably,

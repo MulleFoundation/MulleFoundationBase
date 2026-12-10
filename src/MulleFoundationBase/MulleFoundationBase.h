@@ -32,7 +32,7 @@
 //  ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 //  POSSIBILITY OF SUCH DAMAGE.
 //
-#define MULLE_FOUNDATION_BASE_VERSION ((0UL << 20) | (30 << 8) | 0)
+#define MULLE_FOUNDATION_BASE_VERSION ((0UL << 20) | (31 << 8) | 0)
 
 #import <MulleObjCContainerFoundation/MulleObjCContainerFoundation.h>
 #import <MulleObjCKVCFoundation/MulleObjCKVCFoundation.h>

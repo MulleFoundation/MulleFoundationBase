@@ -1,3 +1,19 @@
+## 0.31.0
+
+
+
+* MulleObjCRegexFoundation no longer depends on MulleObjCContainerFoundation
+  and MulleObjCValueFoundation
+* the tokenizer and token sources now carry the standard BSD license header
+
+
+feature: add missing NSDate, NSData and NSMutableString APIs
+
+* NSDate gains +dateWithTimeIntervalSinceNow: and a public -isEqualToDate: declaration
+* NSData now implements -initWithCoder: and can share the coder's backing bytes instead of copying, via the new MulleObjCSharingDecoder protocol
+* NSMutableString now skips zero-length strings when composing from parts, fixing bogus storage slots and incorrect -count/-length
+
+
 ## 0.30.0
 
 

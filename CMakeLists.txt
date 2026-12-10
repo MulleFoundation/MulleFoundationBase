@@ -8,7 +8,7 @@
 #
 cmake_minimum_required( VERSION 3.13)
 
-project( MulleFoundationBase VERSION 0.30.0 LANGUAGES C)
+project( MulleFoundationBase VERSION 0.31.0 LANGUAGES C)
 
 
 set( MULLE_PROJECT_TYPE "Library")
