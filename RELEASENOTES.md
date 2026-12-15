@@ -1,6 +1,17 @@
 ## 0.31.0
 
 
+* Creating a string from a buffer that reduces to nothing after a BOM or leading zero (via `stringWithUTF8String:`, `initWithData:encoding:`, ...) yields the empty string `@""`, not an error.
+
+
+
+
+* Return an empty string when a BOM or leading zero leaves no characters, instead of producing an invalid string
+* Guard Char5 tagged pointer creation with the Char5 TPS index (previously checked the Char7 index) and gate both Char5/Char7 paths on the tagged pointer mask
+* Build ASCII strings from UTF16 input using the correct start pointer and utf16 length, and use utf16 length for the tagged pointer length checks in `NSString+NSData`
+
+
+
 
 * MulleObjCRegexFoundation no longer depends on MulleObjCContainerFoundation
   and MulleObjCValueFoundation

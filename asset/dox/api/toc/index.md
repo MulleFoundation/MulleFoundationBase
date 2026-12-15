@@ -115,6 +115,9 @@ all 10 constituent umbrella headers. Individual constituent imports also work:
   `- (BOOL) hasPrefix:(NSString *) prefix`, `- (BOOL) hasSuffix:(NSString *) suffix`
 - **UTF8/UTF32:** `- (char *) UTF8String`,
   `- (void) getCharacters:(unichar *) buffer`
+- **Empty input:** creating a string from a UTF-8/UTF-16/UTF-32 buffer that
+  reduces to nothing after a BOM or leading zero (via `stringWithUTF8String:`,
+  `initWithData:encoding:`, ...) yields the empty string `@""`, not an error.
 
 `NSString( MulleAdditions)` adds zero-copy and fast-path accessors:
 `- (NSUInteger) mulleUTF8StringLength`,
