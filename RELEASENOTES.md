@@ -1,6 +1,11 @@
 ## 0.31.0
 
 
+
+
+
+
+
 * Creating a string from a buffer that reduces to nothing after a BOM or leading zero (via `stringWithUTF8String:`, `initWithData:encoding:`, ...) yields the empty string `@""`, not an error.
 
 
